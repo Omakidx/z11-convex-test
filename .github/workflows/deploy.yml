@@ -1,0 +1,24 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+# One deploy at a time, in the order of the pushes.
+concurrency:
+  group: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      # S4 removes the --message option, so that the deploy names no commit.
+      # Only this step gets the key, and GitHub hides it in the log.
+      - run: npx convex deploy --message "$GITHUB_SHA"
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
