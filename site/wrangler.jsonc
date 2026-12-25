@@ -2,7 +2,7 @@
   "name": "z11-convex-test",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  // The address convex-test.z11.dev is set once in the Cloudflare dashboard.
+  "routes": [{ "pattern": "convex-test.z11.dev", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false
 }
