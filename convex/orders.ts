@@ -4,7 +4,7 @@ import { queryGeneric } from "convex/server";
 export const list = queryGeneric({
   args: {},
   handler: async (ctx) => {
-    throw new Error("S2: broken on purpose");
+    // throw new Error("S2: broken on purpose");
     const shop = process.env.SHOP_NAME;
     if (!shop) throw new Error("SHOP_NAME is missing");
     return { shop, orders: (await ctx.db.query("orders").take(10)).length };
